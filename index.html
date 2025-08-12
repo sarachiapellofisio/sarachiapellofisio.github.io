@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dott.ssa Sara Chiapello - Fisioterapista Specializzata</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>Dott.ssa Sara Chiapello - Fisioterapista</title>
     <style>
         * {
             margin: 0;
@@ -91,6 +92,36 @@
         }
 
         /* Navigation */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 8px;
+            background: none;
+            border: none;
+            z-index: 101;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: #0A66C2;
+            margin: 2px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }        
         nav {
             background: rgba(255, 255, 255, 0.95);
             box-shadow: 0 2px 20px rgba(10, 102, 194, 0.3);
@@ -133,6 +164,18 @@
             margin: 2rem 0;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 20px;
+        }
+
+        .nav-logo {
+            font-weight: bold;
+            color: #0A66C2;
+            font-size: 1.1rem;
         }
 
         section:nth-child(even) {
@@ -434,12 +477,10 @@
 
         /* Responsive */
         @media (max-width: 768px) {
-            .about-grid,
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
+            /* Mobile Menu */
+            .mobile-menu-btn {
+                display: flex;
             }
-
             .timeline::before {
                 left: 0;
                 margin-left: 1rem;
@@ -460,13 +501,33 @@
             }
 
             nav ul {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: rgba(255, 255, 255, 0.98);
                 flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: left 0.3s ease;
+                backdrop-filter: blur(15px);
+                z-index: 99;
             }
-
+            nav ul.active {
+                left: 0;
+            }
             nav a {
-                text-align: center;
-                padding: 0.8rem;
+                font-size: 1.2rem;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                margin: 0.2rem;
             }
+            nav a:hover, nav a.active {
+                background: #0A66C2;
+                color: white;
+                transform: scale(1.05);
+            }    
         }
 
         /* Animations */
@@ -492,15 +553,21 @@
             <div class="profile-section">
                 <div class="profile-img"></div>
                 <h1>Dott.ssa Sara Chiapello</h1>
-                <div class="subtitle">Fisioterapista Specializzata</div>
+                <div class="subtitle">Fisioterapista</div>
                 <div class="credentials">Riabilitazione Neurologica, Geriatrica e dell'Invecchiamento Attivo</div>
             </div>
         </div>
     </header>
 
     <nav>
-        <div class="container">
-            <ul>
+    <div class="nav-container">
+        <div class="nav-logo">Sara Chiapello</div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul id="nav-menu">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#chi-sono">Chi Sono</a></li>
                 <li><a href="#servizi">Servizi</a></li>
@@ -516,7 +583,7 @@
             <h2>Chi Sono</h2>
             <div class="about-grid">
                 <div class="about-text">
-                    <p>Sono Sara Chiapello, Fisioterapista specializzata in Riabilitazione Neurologica, Geriatrica e dell'Invecchiamento Attivo.</p>
+                    <p>Sono Sara Chiapello, Fisioterapista specializzata in riabilitazione Neurologica, Geriatrica e dell'Invecchiamento Attivo.</p>
                     
                     <p>Mi sono laureata a Torino nel 2008 con 110/110, ho successivamente maturato un'esperienza di 15 anni in Clinica Riabilitativa di 2° livello.</p>
                     
@@ -670,6 +737,20 @@
             <div class="contact-grid">
                 <div class="contact-info">
                     <h3>Informazioni di Contatto</h3>
+                    Tel: +39 3334774631 <br>
+                    Email: sarachiapello.fisio@gmail.com
+                    <br>
+                
+                    <!-- <div class="contact-item">
+                        <span>📞</span>
+                        <div>
+                            <strong>Telefono:</strong><br>
+                            <a href="tel:+393334774631">
+                            📞 tel +39 3334774631
+                            </a>
+                        </div>
+                    </div>
+
                     
                     <div class="contact-item">
                         <span>📍</span>
@@ -683,7 +764,7 @@
                         <span>🕐</span>
                         <div>
                             <strong>Orari:</strong><br>
-                            Su appuntamento
+                            u appuntamento
                         </div>
                     </div>
                     
@@ -693,15 +774,30 @@
                             <strong>Servizio:</strong><br>
                             Fisioterapia Domiciliare
                         </div>
-                    </div>
+                    </div> -->
 
                     <div class="social-links">
-                        <a href="https://www.miodottore.it/sara-chiapello/fisioterapista/verzuolo" target="_blank" title="MioDottore">
-                            👩‍⚕️ Mio Dottore
+                        <a href="tel:+393334774631">
+                            📞 Telefono
                         </a>
-                        <a href="https://share.google/QNhoxIxc7BGw0M1EX" target="_blank" title="Google">
+                        <a href="https://wa.me/+393334774631" target="_blank" style="text-decoration:none; color:#25D366; font-weight:bold;">
+                            <span class="dmSocialWhatsapp dm-social-icons-whatsapp oneIcon socialHubIcon style6" aria-hidden="true" data-hover-effect="zoomout"></span>
+                            <i class="fab fa-whatsapp"></i>
+                            Whatsapp
+                        </span>
+                        </a>
+                        <a href="https://www.miodottore.it/sara-chiapello/fisioterapista" target="_blank" title="MioDottore">
+                            <img src="images/logo_miodottore.png" width="24" height="24" />
+                            Mio Dottore
+                        </a>
+                        <!-- <a href="https://share.google/QNhoxIxc7BGw0M1EX" target="_blank" title="Google">
                             📱 Google
-                        </a>
+                        </a> -->
+                    <a href="https://share.google/QNhoxIxc7BGw0M1EX" target="_blank" title="Google">
+                    <img src="images/logo_google.png" width="24" height="24" />
+                    Google
+                    </svg>
+                        </a>                        
                     </div>
                 </div>
                 
@@ -767,6 +863,25 @@
             });
         });
 
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        const body = document.body;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            body.classList.toggle('menu-open');
+        });
+
+        // Close menu when clicking on links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuBtn.classList.remove('active');
+                navMenu.classList.remove('active');
+                body.classList.remove('menu-open');
+            });
+        });
 //         // Contact form handling
 //         document.getElementById('contactForm').addEventListener('submit', function(e) {
 //             e.preventDefault();
